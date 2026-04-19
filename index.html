@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24, #ff9ff3);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .thumbnails-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .thumbnail-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: cardFloat 6s ease-in-out infinite;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .thumbnail-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .thumbnail-card:nth-child(1) { animation-delay: 0s; }
+        .thumbnail-card:nth-child(2) { animation-delay: 1s; }
+        .thumbnail-card:nth-child(3) { animation-delay: 2s; }
+        .thumbnail-card:nth-child(4) { animation-delay: 0.5s; }
+        .thumbnail-card:nth-child(5) { animation-delay: 1.5s; }
+        .thumbnail-card:nth-child(6) { animation-delay: 2.5s; }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .thumbnail-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .thumbnail-card:hover .thumbnail-image {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .thumbnail-title {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .thumbnail-stats {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .view-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .view-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,107,107,0.6);
+        }
+
+        .view-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .thumbnails-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        .upload-zone {
+            border: 3px dashed rgba(255,255,255,0.5);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin: 40px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover {
+            border-color: rgba(255,255,255,1);
+            background: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>� Portfolio Gallery</h1>
+            <p>Showcase your amazing portfolio pieces</p>
+        </div>
+
+        <div class="thumbnails-grid" id="thumbnailsGrid">
+            <!-- Portfolio thumbnails -->
+            <div class="thumbnail-card">
+                <img src="thumbnails/thumbnail1.jpg" alt="Portfolio Item 1" class="thumbnail-image">
+                <div class="thumbnail-title">Portfolio Item 1</div>
+                <div class="thumbnail-stats">
+                    <span>📅 2023</span>
+                    <span>⭐ Featured</span>
+                </div>
+            </div>
+
+            <div class="thumbnail-card">
+                <img src="thumbnails/thumbnail2.jpg" alt="Portfolio Item 2" class="thumbnail-image">
+                <div class="thumbnail-title">Portfolio Item 2</div>
+                <div class="thumbnail-stats">
+                    <span>📅 2023</span>
+                    <span>⭐ Featured</span>
+                </div>
+            </div>
+
+            <div class="thumbnail-card">
+                <img src="thumbnails/thumbnail3.jpg" alt="Portfolio Item 3" class="thumbnail-image">
+                <div class="thumbnail-title">Portfolio Item 3</div>
+                <div class="thumbnail-stats">
+                    <span>📅 2024</span>
+                    <span>⭐ Featured</span>
+                </div>
+            </div>
+
+            <div class="thumbnail-card">
+                <img src="thumbnails/thumbnail4.jpg" alt="Portfolio Item 4" class="thumbnail-image">
+                <div class="thumbnail-title">Portfolio Item 4</div>
+                <div class="thumbnail-stats">
+                    <span>📅 2024</span>
+                    <span>⭐ Featured</span>
+                </div>
+            </div>
+
+            <div class="thumbnail-card">
+                <img src="thumbnails/thumbnail5.jpg" alt="Portfolio Item 5" class="thumbnail-image">
+                <div class="thumbnail-title">Portfolio Item 5</div>
+                <div class="thumbnail-stats">
+                    <span>📅 2024</span>
+                    <span>⭐ Featured</span>
+                </div>
+            </div>
+
+            <div class="thumbnail-card">
+                <img src="thumbnails/thumbnail6.jpg" alt="Portfolio Item 6" class="thumbnail-image">
+                <div class="thumbnail-title">Portfolio Item 6</div>
+                <div class="thumbnail-stats">
+                    <span>📅 2024</span>
+                    <span>⭐ Featured</span>
+                </div>
+            </div>
+
+            <div class="thumbnail-card">
+                <img src="thumbnails/thumbnail7.jpg" alt="Portfolio Item 7" class="thumbnail-image">
+                <div class="thumbnail-title">Portfolio Item 7</div>
+                <div class="thumbnail-stats">
+                    <span>📅 2024</span>
+                    <span>⭐ Featured</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = (Math.random() * 8 + 2) + 'px';
+                particle.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>
